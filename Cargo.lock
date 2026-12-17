@@ -276,7 +276,7 @@ dependencies = [
  "objc2-foundation 0.3.2",
  "parking_lot",
  "percent-encoding",
- "windows-sys 0.59.0",
+ "windows-sys 0.60.2",
  "x11rb",
 ]
 
@@ -2037,7 +2037,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users 0.5.3",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2303,7 +2303,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3715,7 +3715,7 @@ dependencies = [
 [[package]]
 name = "grammers-session"
 version = "0.8.0"
-source = "git+https://github.com/suenot/vasya-engine?tag=v0.7.2#81dba4500f873bfdb7611655ae8712bb8dd7cbc6"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.14.3#2acc40a0e233ca2d3b1f621868e85dbd47c0c042"
 dependencies = [
  "grammers-tl-gen",
  "grammers-tl-parser",
@@ -4132,7 +4132,7 @@ dependencies = [
  "js-sys",
  "log",
  "wasm-bindgen",
- "windows-core 0.57.0",
+ "windows-core 0.58.0",
 ]
 
 [[package]]
@@ -5673,7 +5673,7 @@ version = "0.50.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7957b9740744892f114936ab4a57b3f487491bbeafaf8083688b16841a4240e5"
 dependencies = [
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -7007,7 +7007,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -7659,7 +7659,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -8811,7 +8811,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix 1.1.5",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -9600,7 +9600,7 @@ dependencies = [
 
 [[package]]
 name = "vasya-backend"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "anyhow",
  "axum",
@@ -9622,7 +9622,7 @@ dependencies = [
 [[package]]
 name = "vasya-channel"
 version = "0.2.0"
-source = "git+https://github.com/suenot/vasya-engine?tag=v0.7.2#81dba4500f873bfdb7611655ae8712bb8dd7cbc6"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.14.3#2acc40a0e233ca2d3b1f621868e85dbd47c0c042"
 dependencies = [
  "async-trait",
  "bitflags 2.13.2",
@@ -9633,8 +9633,8 @@ dependencies = [
 
 [[package]]
 name = "vasya-channel-email"
-version = "0.7.2"
-source = "git+https://github.com/suenot/vasya-engine?tag=v0.7.2#81dba4500f873bfdb7611655ae8712bb8dd7cbc6"
+version = "0.14.3"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.14.3#2acc40a0e233ca2d3b1f621868e85dbd47c0c042"
 dependencies = [
  "async-imap",
  "async-trait",
@@ -9652,8 +9652,8 @@ dependencies = [
 
 [[package]]
 name = "vasya-channel-whatsapp"
-version = "0.7.2"
-source = "git+https://github.com/suenot/vasya-engine?tag=v0.7.2#81dba4500f873bfdb7611655ae8712bb8dd7cbc6"
+version = "0.14.3"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.14.3#2acc40a0e233ca2d3b1f621868e85dbd47c0c042"
 dependencies = [
  "async-trait",
  "hmac",
@@ -9669,8 +9669,8 @@ dependencies = [
 
 [[package]]
 name = "vasya-core"
-version = "0.2.0"
-source = "git+https://github.com/suenot/vasya-engine?tag=v0.7.2#81dba4500f873bfdb7611655ae8712bb8dd7cbc6"
+version = "0.3.0"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.14.3#2acc40a0e233ca2d3b1f621868e85dbd47c0c042"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -9694,7 +9694,7 @@ dependencies = [
 
 [[package]]
 name = "vasya-native"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "anyhow",
  "chrono",
@@ -9710,8 +9710,8 @@ dependencies = [
 
 [[package]]
 name = "vasya-server"
-version = "0.2.0"
-source = "git+https://github.com/suenot/vasya-engine?tag=v0.7.2#81dba4500f873bfdb7611655ae8712bb8dd7cbc6"
+version = "0.3.3"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.14.3#2acc40a0e233ca2d3b1f621868e85dbd47c0c042"
 dependencies = [
  "anyhow",
  "async-graphql",
@@ -9741,11 +9741,28 @@ dependencies = [
  "vasya-channel-email",
  "vasya-channel-whatsapp",
  "vasya-core",
+ "vasya-store",
+]
+
+[[package]]
+name = "vasya-store"
+version = "0.1.0"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.14.3#2acc40a0e233ca2d3b1f621868e85dbd47c0c042"
+dependencies = [
+ "anyhow",
+ "chacha20poly1305",
+ "rand 0.8.8",
+ "serde",
+ "serde_json",
+ "sha2 0.10.9",
+ "sqlite",
+ "tokio",
+ "tracing",
 ]
 
 [[package]]
 name = "vasyaapp-gpui"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "anyhow",
  "gpui-kit",
@@ -9759,7 +9776,7 @@ dependencies = [
 
 [[package]]
 name = "vasyaapp-iced"
-version = "0.10.0"
+version = "0.11.0"
 dependencies = [
  "arboard",
  "iced",
