@@ -4,6 +4,11 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+## [0.11.1] - 2026-12-17
+
+### Fixed
+- Engine updated to vasya-engine v0.14.4: a dropped Telegram connection with a request in flight no longer overflows the stack and aborts the app. The fixed grammers-mtsender comes from the engine through a `[patch.crates-io]` line (#3).
+
 ## [0.11.0] - 2026-12-17
 
 ### Added
