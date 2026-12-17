@@ -4,11 +4,13 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-17
+
 ### Added
 - Install the TypeSafe skill for Codex in the project and document its use for relevant AI design and integration work.
 
 ### Changed
-- Engine updated to vasya-engine v0.7.2: WhatsApp (import, Business API, personal sidecar), several translation providers and the fix for agent-key account allowlists on provider routes. No native UI for them yet.
+- Engine updated to vasya-engine v0.14.3, the same engine as the desktop app 1.0 and the local server: WhatsApp (import, Business API, personal sidecar), email, several translation providers, the fix for agent-key account allowlists on provider routes, and the encrypted local cache of chats and messages with a change log behind GraphQL sync. No native UI for the new providers yet; the apps build and their tests pass unchanged.
 - Add focused Codex workspace guidance and a reusable efficiency audit prompt covering context, build ownership, proportional verification and hook diagnostics.
 
 ## [0.10.0] - 2026-09-19
