@@ -4,6 +4,11 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+## [0.11.2] - 2026-12-22
+
+### Fixed
+- Engine updated to vasya-engine v0.18.2: a plain private message (no buttons or media) is no longer filed under a chat that does not exist, so it appears in the open chat at once and with its sender.
+
 ## [0.11.1] - 2026-12-17
 
 ### Fixed

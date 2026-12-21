@@ -183,6 +183,21 @@ dependencies = [
 ]
 
 [[package]]
+name = "alloc-no-stdlib"
+version = "2.0.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cc7bb162ec39d46ab1ca8c77bf72e890535becd1751bb45f64c597edb4c8c6b3"
+
+[[package]]
+name = "alloc-stdlib"
+version = "0.2.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "0e76a019e91224d279006ff972f1e984179a6e9feb050adba6ce8274aef23195"
+dependencies = [
+ "alloc-no-stdlib",
+]
+
+[[package]]
 name = "allocator-api2"
 version = "0.2.21"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1027,6 +1042,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "brotli-decompressor"
+version = "5.0.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3a32acac15fe1967bc3986b2a6347dffc965602354ea6f450ad07e8bfd253583"
+dependencies = [
+ "alloc-no-stdlib",
+ "alloc-stdlib",
+]
+
+[[package]]
 name = "bstr"
 version = "1.13.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1326,6 +1351,15 @@ checksum = "bd63e33452ffdafd39924c4f05a5dd1e94db646c779c6bd59148a3d95fff5ad4"
 dependencies = [
  "thiserror 2.0.20",
  "x11rb",
+]
+
+[[package]]
+name = "cmake"
+version = "0.1.58"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678"
+dependencies = [
+ "cc",
 ]
 
 [[package]]
@@ -2447,6 +2481,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6e634e2e0ebac1ee034020da1ca582e17ffe4e0f5e985823721e168928136dcb"
 dependencies = [
  "crc32fast",
+ "libz-ng-sys",
  "miniz_oxide 0.9.1",
  "zlib-rs",
 ]
@@ -3695,7 +3730,7 @@ dependencies = [
 [[package]]
 name = "grammers-mtsender"
 version = "0.8.1"
-source = "git+https://github.com/suenot/vasya-engine?tag=v0.14.4#3b1a3299a428604d85cb0f4b0ce1564455af5064"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.18.2#fa85b98c9af5e37560dee5e57cc891710fe078d5"
 dependencies = [
  "bytes",
  "grammers-crypto",
@@ -3714,7 +3749,7 @@ dependencies = [
 [[package]]
 name = "grammers-session"
 version = "0.8.0"
-source = "git+https://github.com/suenot/vasya-engine?tag=v0.14.4#3b1a3299a428604d85cb0f4b0ce1564455af5064"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.18.2#fa85b98c9af5e37560dee5e57cc891710fe078d5"
 dependencies = [
  "grammers-tl-gen",
  "grammers-tl-parser",
@@ -4965,6 +5000,16 @@ dependencies = [
  "libc",
  "plain",
  "redox_syscall 0.9.4",
+]
+
+[[package]]
+name = "libz-ng-sys"
+version = "1.1.33"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "922f69da893772fd14ea9118138d1111f89830a9753438ddf69987f24600cb63"
+dependencies = [
+ "cmake",
+ "libc",
 ]
 
 [[package]]
@@ -6379,6 +6424,15 @@ checksum = "5df339f526ea9a60e371768d50efc2f2508c7203290731565d1f7a6f71d21747"
 dependencies = [
  "libc",
  "libredox",
+]
+
+[[package]]
+name = "ordered-float"
+version = "2.10.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "68f19d67e5a2795c94e73e0bb1cc1a7edeb2e28efd39e2e1c9b7a40c1108b11c"
+dependencies = [
+ "num-traits",
 ]
 
 [[package]]
@@ -7926,6 +7980,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "serde-value"
+version = "0.7.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f3a1a3341211875ef120e117ea7fd5228530ae7e7036a779fdc9117be6b3282c"
+dependencies = [
+ "ordered-float 2.10.1",
+ "serde",
+]
+
+[[package]]
 name = "serde_bytes"
 version = "0.11.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9076,7 +9140,30 @@ dependencies = [
  "futures-sink",
  "libc",
  "pin-project-lite",
+ "slab",
  "tokio",
+]
+
+[[package]]
+name = "tokio-websockets"
+version = "0.13.4"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9c0b2bf81da5942ea4a3754b29770ad29a37c37b87de363977814d1c8773cee8"
+dependencies = [
+ "base64 0.22.1",
+ "bytes",
+ "fastrand",
+ "futures-core",
+ "futures-sink",
+ "http",
+ "httparse",
+ "rustls-pki-types",
+ "sha1_smol",
+ "simdutf8",
+ "tokio",
+ "tokio-rustls",
+ "tokio-util",
+ "webpki-roots",
 ]
 
 [[package]]
@@ -9321,6 +9408,95 @@ dependencies = [
  "rand 0.9.5",
  "sha1",
  "thiserror 2.0.20",
+]
+
+[[package]]
+name = "twilight-gateway"
+version = "0.18.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d8c9e5765f6cd5abb3cc936bd6bcf92f69414e2fe247764e150982664441cd50"
+dependencies = [
+ "bitflags 2.13.2",
+ "fastrand",
+ "flate2",
+ "futures-core",
+ "futures-sink",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tokio-websockets",
+ "tracing",
+ "twilight-gateway-queue",
+ "twilight-http",
+ "twilight-model",
+]
+
+[[package]]
+name = "twilight-gateway-queue"
+version = "0.18.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "89d36c3d0dfd786f7fb636feb479d1d65144b2e217fc763e1acd8ac0e9e99778"
+dependencies = [
+ "tokio",
+ "tracing",
+]
+
+[[package]]
+name = "twilight-http"
+version = "0.18.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f6e0c109c978d39708f6db201cb560a3bd01bd40ac2bedd1d8aa957e7bfb7f64"
+dependencies = [
+ "brotli-decompressor",
+ "fastrand",
+ "http",
+ "http-body-util",
+ "hyper",
+ "hyper-rustls",
+ "hyper-util",
+ "percent-encoding",
+ "rustls",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "twilight-http-ratelimiting",
+ "twilight-model",
+ "twilight-validate",
+]
+
+[[package]]
+name = "twilight-http-ratelimiting"
+version = "0.18.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "076ca13229e378a4579b78e7579327e007ad462a50512cceb3b624dc1c3afb88"
+dependencies = [
+ "hashbrown 0.16.1",
+ "tokio",
+ "tokio-util",
+ "tracing",
+]
+
+[[package]]
+name = "twilight-model"
+version = "0.18.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f8fdf271db1a859666b6ce10bb1bba03bf8d2bc55e13cdb1f70da75a7b8ae962"
+dependencies = [
+ "bitflags 2.13.2",
+ "serde",
+ "serde-value",
+ "serde_repr",
+ "time",
+]
+
+[[package]]
+name = "twilight-validate"
+version = "0.18.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b60c92a02111538020a9d3f19fade997c81ab20554d38abecd0c9c10dc9b5ad9"
+dependencies = [
+ "twilight-model",
 ]
 
 [[package]]
@@ -9599,7 +9775,7 @@ dependencies = [
 
 [[package]]
 name = "vasya-backend"
-version = "0.11.1"
+version = "0.11.2"
 dependencies = [
  "anyhow",
  "axum",
@@ -9620,8 +9796,8 @@ dependencies = [
 
 [[package]]
 name = "vasya-channel"
-version = "0.2.0"
-source = "git+https://github.com/suenot/vasya-engine?tag=v0.14.4#3b1a3299a428604d85cb0f4b0ce1564455af5064"
+version = "0.3.0"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.18.2#fa85b98c9af5e37560dee5e57cc891710fe078d5"
 dependencies = [
  "async-trait",
  "bitflags 2.13.2",
@@ -9631,9 +9807,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "vasya-channel-discord"
+version = "0.18.2"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.18.2#fa85b98c9af5e37560dee5e57cc891710fe078d5"
+dependencies = [
+ "async-trait",
+ "futures",
+ "rustls",
+ "serde",
+ "serde_json",
+ "thiserror 2.0.20",
+ "tokio",
+ "tracing",
+ "twilight-gateway",
+ "twilight-http",
+ "twilight-model",
+ "uuid",
+ "vasya-channel",
+]
+
+[[package]]
 name = "vasya-channel-email"
-version = "0.14.4"
-source = "git+https://github.com/suenot/vasya-engine?tag=v0.14.4#3b1a3299a428604d85cb0f4b0ce1564455af5064"
+version = "0.18.2"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.18.2#fa85b98c9af5e37560dee5e57cc891710fe078d5"
 dependencies = [
  "async-imap",
  "async-trait",
@@ -9651,8 +9847,8 @@ dependencies = [
 
 [[package]]
 name = "vasya-channel-whatsapp"
-version = "0.14.4"
-source = "git+https://github.com/suenot/vasya-engine?tag=v0.14.4#3b1a3299a428604d85cb0f4b0ce1564455af5064"
+version = "0.18.2"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.18.2#fa85b98c9af5e37560dee5e57cc891710fe078d5"
 dependencies = [
  "async-trait",
  "hmac",
@@ -9668,8 +9864,8 @@ dependencies = [
 
 [[package]]
 name = "vasya-core"
-version = "0.3.0"
-source = "git+https://github.com/suenot/vasya-engine?tag=v0.14.4#3b1a3299a428604d85cb0f4b0ce1564455af5064"
+version = "0.4.0"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.18.2#fa85b98c9af5e37560dee5e57cc891710fe078d5"
 dependencies = [
  "anyhow",
  "base64 0.22.1",
@@ -9693,7 +9889,7 @@ dependencies = [
 
 [[package]]
 name = "vasya-native"
-version = "0.11.1"
+version = "0.11.2"
 dependencies = [
  "anyhow",
  "chrono",
@@ -9709,8 +9905,8 @@ dependencies = [
 
 [[package]]
 name = "vasya-server"
-version = "0.3.4"
-source = "git+https://github.com/suenot/vasya-engine?tag=v0.14.4#3b1a3299a428604d85cb0f4b0ce1564455af5064"
+version = "0.7.2"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.18.2#fa85b98c9af5e37560dee5e57cc891710fe078d5"
 dependencies = [
  "anyhow",
  "async-graphql",
@@ -9737,6 +9933,7 @@ dependencies = [
  "tracing-subscriber",
  "uuid",
  "vasya-channel",
+ "vasya-channel-discord",
  "vasya-channel-email",
  "vasya-channel-whatsapp",
  "vasya-core",
@@ -9746,7 +9943,7 @@ dependencies = [
 [[package]]
 name = "vasya-store"
 version = "0.1.0"
-source = "git+https://github.com/suenot/vasya-engine?tag=v0.14.4#3b1a3299a428604d85cb0f4b0ce1564455af5064"
+source = "git+https://github.com/suenot/vasya-engine?tag=v0.18.2#fa85b98c9af5e37560dee5e57cc891710fe078d5"
 dependencies = [
  "anyhow",
  "chacha20poly1305",
@@ -9761,7 +9958,7 @@ dependencies = [
 
 [[package]]
 name = "vasyaapp-gpui"
-version = "0.11.1"
+version = "0.11.2"
 dependencies = [
  "anyhow",
  "gpui-kit",
@@ -9775,7 +9972,7 @@ dependencies = [
 
 [[package]]
 name = "vasyaapp-iced"
-version = "0.11.1"
+version = "0.11.2"
 dependencies = [
  "arboard",
  "iced",
@@ -10337,7 +10534,7 @@ dependencies = [
  "ndk-sys",
  "objc",
  "once_cell",
- "ordered-float",
+ "ordered-float 5.5.0",
  "parking_lot",
  "portable-atomic",
  "portable-atomic-util",
@@ -10387,7 +10584,7 @@ dependencies = [
  "objc2-metal 0.3.2",
  "objc2-quartz-core 0.3.2",
  "once_cell",
- "ordered-float",
+ "ordered-float 5.5.0",
  "parking_lot",
  "portable-atomic",
  "portable-atomic-util",
