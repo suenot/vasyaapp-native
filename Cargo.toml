@@ -4,7 +4,7 @@ members = ["crates/vasya-backend", "crates/vasya-native", "vasyaapp-gpui", "vasy
 exclude = ["vasyaapp", "sidecars/stt-sidecar", "sidecars/voip-sidecar"]
 
 [workspace.package]
-version = "0.11.1"
+version = "0.11.2"
 edition = "2021"
 license = "Unlicense"
 
@@ -13,8 +13,8 @@ debug = 1
 
 [workspace.dependencies]
 # Shared engine (vasya-core + vasya-server), also used by the Tauri app.
-vasya-core = { git = "https://github.com/suenot/vasya-engine", tag = "v0.14.4" }
-vasya-server = { git = "https://github.com/suenot/vasya-engine", tag = "v0.14.4" }
+vasya-core = { git = "https://github.com/suenot/vasya-engine", tag = "v0.18.2" }
+vasya-server = { git = "https://github.com/suenot/vasya-engine", tag = "v0.18.2" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["full"] }
@@ -23,8 +23,8 @@ anyhow = "1"
 # Upstream grammers-session 0.8.0 hits `unreachable!()` on new-style channel
 # ids (PeerId::kind). The patched copy lives in vasya-engine/vendor.
 [patch.crates-io]
-grammers-session = { git = "https://github.com/suenot/vasya-engine", tag = "v0.14.4" }
+grammers-session = { git = "https://github.com/suenot/vasya-engine", tag = "v0.18.2" }
 # grammers-mtsender 0.8.1 turns a read error into an InvocationError through two
 # From impls that call each other: a dropped connection with a request in flight
 # overflowed the stack and aborted the app. Fixed copy in vasya-engine/vendor.
-grammers-mtsender = { git = "https://github.com/suenot/vasya-engine", tag = "v0.14.4" }
+grammers-mtsender = { git = "https://github.com/suenot/vasya-engine", tag = "v0.18.2" }
